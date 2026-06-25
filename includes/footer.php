@@ -1,4 +1,5 @@
-    </div>
+        </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -11,18 +12,23 @@
                     </div>
                     <p class="footer-text">Your one-stop destination for books. Discover, read, and grow with us.</p>
                     <div class="social-icons">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/in/surya-manohar-reddy-goluguri-110299366" target="_blank" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/SuryaReddy-5377" target="_blank" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="mailto:suryareddy5377@gmail.com" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <h5>Quick Links</h5>
                     <ul class="list-unstyled">
                         <li><a href="index.php">Home</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact</a></li>
+                        <li><a href="about.php">About Us</a></li>
+                        <li><a href="contact.php">Contact</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-2 col-md-6">
@@ -31,6 +37,7 @@
                         <li><a href="index.php?category=1">Fiction</a></li>
                         <li><a href="index.php?category=2">Non-Fiction</a></li>
                         <li><a href="index.php?category=3">Science</a></li>
+                        <li><a href="index.php?category=4">History</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4 col-md-6">
@@ -43,7 +50,7 @@
                 </div>
             </div>
             <hr>
-            <p class="text-center footer-copyright">© 2026 BookVerse. All rights reserved.</p>
+            <p class="text-center footer-copyright">© 2026 BookVerse. All rights reserved. | Made with ❤️ by Surya Manohar Reddy Goluguri</p>
         </div>
     </footer>
 
@@ -57,10 +64,47 @@
     <script src="assets/js/script.js"></script>
     
     <script>
+        // Initialize AOS
         AOS.init({
             once: true,
             offset: 50,
             duration: 800
+        });
+
+        // Dark Mode Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                const currentTheme = localStorage.getItem('theme') || 'light';
+                
+                if (currentTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    updateToggleIcon(true);
+                }
+                
+                themeToggle.addEventListener('click', function() {
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    
+                    if (isDark) {
+                        document.documentElement.removeAttribute('data-theme');
+                        localStorage.setItem('theme', 'light');
+                        updateToggleIcon(false);
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                        updateToggleIcon(true);
+                    }
+                });
+                
+                function updateToggleIcon(isDark) {
+                    const icon = themeToggle.querySelector('i');
+                    if (isDark) {
+                        icon.className = 'fas fa-sun';
+                    } else {
+                        icon.className = 'fas fa-moon';
+                    }
+                }
+            }
         });
     </script>
 </body>

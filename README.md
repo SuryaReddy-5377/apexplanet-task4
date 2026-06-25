@@ -30,3 +30,16 @@
 - HTML5/CSS3
 
 ### 📁 Project Structure
+bookstore/
+├── admin/ # Admin Panel
+├── config/ # Database Config
+├── includes/ # Header/Footer
+├── assets/ # CSS, JS, Images
+├── index.php # Homepage
+├── login.php # Login
+├── register.php # Registration
+├── dashboard.php # User Dashboard
+├── cart.php # Shopping Cart
+├── checkout.php # Checkout
+├── orders.php # Order History
+└── profile.php # User Profile

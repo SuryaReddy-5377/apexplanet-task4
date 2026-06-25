@@ -1,13 +1,3 @@
-<?php
-// Get cart count - FIXED
-$cart_count = 0;
-if (isset($_SESSION['user_id'])) {
-    // Make sure function exists
-    if (function_exists('getCartCount')) {
-        $cart_count = getCartCount($_SESSION['user_id']);
-    }
-}
-?>
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -15,16 +5,25 @@ if (isset($_SESSION['user_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookVerse - <?php echo $page_title ?? 'Online Bookstore'; ?></title>
     
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <!-- Dark Mode Toggle -->
     <div class="theme-toggle-wrapper">
-        <button class="theme-toggle-circle" id="themeToggle">
+        <button class="theme-toggle-circle" id="themeToggle" aria-label="Toggle Dark Mode">
             <i class="fas fa-moon"></i>
         </button>
     </div>
@@ -58,34 +57,26 @@ if (isset($_SESSION['user_id'])) {
                             <i class="fas fa-home"></i> <span class="nav-text">Home</span>
                         </a>
                     </li>
-                    
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'cart.php' ? 'active' : ''; ?>" href="cart.php">
+                            <i class="fas fa-shopping-cart"></i> <span class="nav-text">Cart</span>
+                        </a>
+                    </li>
                     <?php if (isset($_SESSION['user_id'])): ?>
-                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                        <?php if ($_SESSION['role'] === 'admin'): ?>
                         <li class="nav-item">
-                            <a class="nav-link <?php echo strpos($_SERVER['PHP_SELF'], 'admin') !== false ? 'active' : ''; ?>" href="admin/index.php">
+                            <a class="nav-link" href="admin/index.php">
                                 <i class="fas fa-crown"></i> <span class="nav-text">Admin</span>
                             </a>
                         </li>
                         <?php endif; ?>
-                        
-                        <li class="nav-item">
-                            <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'cart.php' ? 'active' : ''; ?>" href="cart.php">
-                                <i class="fas fa-shopping-cart"></i>
-                                <span class="nav-text">Cart</span>
-                                <?php if ($cart_count > 0): ?>
-                                <span class="cart-badge"><?php echo $cart_count; ?></span>
-                                <?php endif; ?>
-                            </a>
-                        </li>
-                        
                         <li class="nav-item">
                             <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="dashboard.php">
                                 <i class="fas fa-user"></i> <span class="nav-text">Dashboard</span>
                             </a>
                         </li>
-                        
                         <li class="nav-item">
-                            <a class="nav-link logout-btn" href="logout.php">
+                            <a class="nav-link" href="logout.php">
                                 <i class="fas fa-sign-out-alt"></i> <span class="nav-text">Logout</span>
                             </a>
                         </li>
@@ -105,14 +96,6 @@ if (isset($_SESSION['user_id'])) {
             </div>
         </div>
     </nav>
-    
-    <!-- Mobile Search -->
-    <div class="mobile-search d-lg-none">
-        <form action="index.php" method="GET" class="d-flex">
-            <input type="text" name="search" class="form-control" placeholder="Search books...">
-            <button type="submit"><i class="fas fa-search"></i></button>
-        </form>
-    </div>
 
     <main class="main-content">
         <div class="container">
